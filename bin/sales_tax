@@ -1,0 +1,22 @@
+#!/usr/bin/env ruby
+# frozen_string_literal: true
+
+# Command-line entry point.
+#
+# Usage:
+#   bin/sales_tax FILE [FILE...]   # read one or more basket files
+#   bin/sales_tax                  # read a basket from STDIN
+#
+# Examples:
+#   bin/sales_tax examples/input1.txt
+#   cat examples/input2.txt | bin/sales_tax
+
+require_relative '../lib/sales_tax'
+
+input = if ARGV.empty?
+          $stdin.read
+        else
+          ARGV.map { |path| File.read(path) }.join("\n")
+        end
+
+puts SalesTax.render_receipt(input)
